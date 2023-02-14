@@ -1,1 +1,0 @@
-" Structural Validation and Comparison "
