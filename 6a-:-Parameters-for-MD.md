@@ -53,7 +53,7 @@ gmx solvate -cp protein_box.gro -cs spc216.gro -o protein_solv.gro -p topol.top
 > -cp: the starting structure for the solute (protein_box.gro)  
 > -cs: the solvent. (Default is Simple Point Charge (spc) water)  
 > -o: output file (protein_solv.gro)  
-> -p: previously generated topology file  
+> -p: previously generated topology file (topol.top)  
 ![image](https://user-images.githubusercontent.com/110457541/219360642-161d3b29-e926-45d8-8c9a-310770356ae3.png)
 
 ## Neutralize
@@ -61,11 +61,10 @@ In the final step of the system preparation, we need to replace solvent molecule
 ```bash
 1. gmx grompp -f ions.mdp -c protein_solv.gro -p topol.top -o ions.tpr
 ```
-> -f:  ions mdp file 
-> -c:
-> -p:
-> -o:
-
+> -f: ions mdp file (ions.mdp)  
+> -c: protein structure with solvent (protein_solv.gro)  
+> -p: previously generated topology file (topol.top)
+> -o: output file (ions.tpr)  
 ```bash
 2. gmx genion -s ions.tpr -o system.gro -p topol.top -pname NA -nname CL -neutral
 ```
