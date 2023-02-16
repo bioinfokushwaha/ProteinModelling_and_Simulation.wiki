@@ -54,6 +54,7 @@ gmx solvate -cp protein_box.gro -cs spc216.gro -o protein_solv.gro -p topol.top
 > -cs: the solvent. (Default is Simple Point Charge (spc) water)  
 > -o: output file (protein_solv.gro)  
 > -p: previously generated topology file (topol.top)  
+
 ![image](https://user-images.githubusercontent.com/110457541/219360642-161d3b29-e926-45d8-8c9a-310770356ae3.png)
 
 ## Neutralize
@@ -74,6 +75,7 @@ In the final step of the system preparation, we need to replace solvent molecule
 > -pname: name of the positive ions name  
 > -nname: name of the negative charge ions  
 > -neutral: tells GROMACS to neutralize the net charge of the system  
+
 ![image](https://user-images.githubusercontent.com/110457541/219362394-9df424c4-2b8e-4d4b-8fd4-f5c806584f32.png)
 
 # Simulation
