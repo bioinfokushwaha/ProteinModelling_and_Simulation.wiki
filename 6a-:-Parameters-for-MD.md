@@ -5,7 +5,7 @@ In the initial phase of our experiment, we need to set up our system. The workfl
 * solvate
 * genion
 
-## gmx pdb2gmx
+## Initial setup
 The first command we are going to need is pdb2gmx, which is needed to generate three files.  
 
 topol.top : The topology file will contain force field parameters information for each atom in the structure. This includes bonding as well as non bonding parameters.  
@@ -30,7 +30,7 @@ Once you launched the command you will be asked to choose the Force Field you de
 
 You should go through the scientific literature to decide which one is the most suitable to your specific case.
 
-## gmx editconf
+## Define a box
 The editconf command defines the size and shape of the box for our simulation.  
 
 The command is the following:  
@@ -43,7 +43,9 @@ gmx editconf -f protein.gro -o protein_box.gro -c -d 1.0 -bt cubic
 > -d: places the system at the selected distance from the box (at least 1.0 nm in our case)  
 > -bt: shape of the simulation box  
 
-## gmx solvate
+![image](https://user-images.githubusercontent.com/110457541/219360596-92dde741-f72c-4e2e-99d0-b4e5aeec4573.png)
+
+## Solvate the system
 We use this command to solvate the box.
 ```bash
 gmx solvate -cp protein_box.gro -cs spc216.gro -o protein_solv.gro -p topol.top
@@ -52,11 +54,20 @@ gmx solvate -cp protein_box.gro -cs spc216.gro -o protein_solv.gro -p topol.top
 > -cs: the solvent. (Default is Simple Point Charge (spc) water)  
 > -o: output file (protein_solv.gro)  
 > -p: previously generated topology file  
+![image](https://user-images.githubusercontent.com/110457541/219360642-161d3b29-e926-45d8-8c9a-310770356ae3.png)
 
-## gmx genion
-In the final step of the system preparation, we use the genion command to replace solvent molecules with ions. By adding ions we are able to neutralize the system.
+## Neutralize
+In the final step of the system preparation, we need to replace solvent molecules with ions. By adding ions we are able to neutralize the system. This is done by using two commands
 ```bash
-gmx genion -s ions.tpr -o system.gro -p topol.top -pname NA -nname CL -neutral
+1. gmx grompp -f ions.mdp -c protein_solv.gro -p topol.top -o ions.tpr
+```
+> -f:  ions mdp file 
+> -c:
+> -p:
+> -o:
+
+```bash
+2. gmx genion -s ions.tpr -o system.gro -p topol.top -pname NA -nname CL -neutral
 ```
 > -s: .tpr file for the ions (ions.tpr)  
 > -o: output file (system.gro)  
