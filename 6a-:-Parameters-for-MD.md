@@ -30,3 +30,38 @@ Once you launched the command you will be asked to choose the Force Field you de
 
 You should go through the scientific literature to decide which one is the most suitable to your specific case.
 
+## gmx editconf
+The editconf command defines the size and shape of the box for our simulation.  
+
+The command is the following:  
+```bash
+gmx editconf -f protein.gro -o protein_box.gro -c -d 1.0 -bt cubic
+```
+> -f: protein structure gro file (protein.gro)  
+> -o: output file (protein_box.gro)  
+> -c: places the system in the center of the box  
+> -d: places the system at the selected distance from the box (at least 1.0 nm in our case)  
+> -bt: shape of the simulation box  
+
+## gmx solvate
+We use this command to solvate the box.
+```bash
+gmx solvate -cp protein_box.gro -cs spc216.gro -o protein_solv.gro -p topol.top
+```
+> -cp: the starting structure for the solute (protein_box.gro)  
+> -cs: the solvent. (Default is Simple Point Charge (spc) water)  
+> -o: output file (protein_solv.gro)  
+> -p: previously generated topology file  
+
+## gmx genion
+In the final step of the system preparation, we use the genion command to replace solvent molecules with ions. By adding ions we are able to neutralize the system.
+```bash
+gmx genion -s ions.tpr -o system.gro -p topol.top -pname NA -nname CL -neutral
+```
+> -s: .tpr file for the ions (ions.tpr)  
+> -o: output file (system.gro)  
+> -p: topology file (topol.top)  
+> -pname: name of the positive ions name  
+> -nname: name of the negative charge ions  
+> -neutral: tells GROMACS to neutralize the net charge of the system  
+
