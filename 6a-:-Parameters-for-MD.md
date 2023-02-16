@@ -74,4 +74,16 @@ In the final step of the system preparation, we need to replace solvent molecule
 > -pname: name of the positive ions name  
 > -nname: name of the negative charge ions  
 > -neutral: tells GROMACS to neutralize the net charge of the system  
+![image](https://user-images.githubusercontent.com/110457541/219362394-9df424c4-2b8e-4d4b-8fd4-f5c806584f32.png)
+
+# Simulation
+The second phase of this tutorial consists of actually simulating the system we prepared. The simulation procedure involves multiple steps.  
+1. Energy minimization  
+2. NVT equilibration  
+3. NPT equilibration  
+4. Production run  
+They are all based on two modules:  
+* grompp  
+* mdrun  
+The general idea is similar to what we saw for the genion module. We use the grompp module to assemble a tpr input file. The difference is that we run the input file with the mdrun command. We will need an mdp parameter file for each run to define the simulation settings.
 
