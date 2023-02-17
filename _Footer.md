@@ -1,6 +1,6 @@
 
 
-**CheckMyMetal ** A service checks the metal binding site and validation
+**_CheckMyMetal _** A service checks the metal binding site and validation
 
 **MolProbity ** Structure validation on client-uploaded or PDB ID-specified files, using all-atom contact analysis tools and updated geometrical criteria for phi/psi, sidechain rotamer, and Cbeta deviation
 NQ-Flipper | NQ-Flipper recognizes unfavorable rotamers of Asn and Gln residues in protein structures obtained from X-ray crystallography, NMR or modeling studies.
