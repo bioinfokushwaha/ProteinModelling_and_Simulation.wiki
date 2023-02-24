@@ -1,7 +1,13 @@
 ## Theory and demo
 ## " Structural Validation and Comparison "
 
-
+##  SAVES
+## # ERRAT
+## # VERIFY 3D
+## # PROVE
+## # PROCHECK
+## # WHATCHECK
+--------------------------------------------------------------------------------------------------------------------------------------------
 
 
 ## ## CheckMyMetal CMM
@@ -46,9 +52,3 @@ https://swift.cmbi.umcn.nl/whatif/
 https://swift.cmbi.umcn.nl/gv/whatcheck/
 
 
-## # SAVES
-## ## ERRAT
-## ## VERIFY 3D
-## ## PROVE
-## ## PROCHECK
-## ## WHATCHECK
