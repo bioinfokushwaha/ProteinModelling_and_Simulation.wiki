@@ -5,7 +5,7 @@ In the initial phase of our experiment, we need to set up our system. The workfl
 * solvate
 * genion
 
-## Initial setup
+## 1. Initial setup
 The first command we are going to need is pdb2gmx, which is needed to generate three files.  
 
 topol.top : The topology file will contain force field parameters information for each atom in the structure. This includes bonding as well as non bonding parameters.  
@@ -30,7 +30,7 @@ Once you launched the command you will be asked to choose the Force Field you de
 
 You should go through the scientific literature to decide which one is the most suitable to your specific case.
 
-## Define a box
+## 2. Define a box
 The editconf command defines the size and shape of the box for our simulation.  
 
 The command is the following:  
@@ -45,7 +45,7 @@ gmx editconf -f protein.gro -o protein_box.gro -c -d 1.0 -bt cubic
 
 ![image](https://user-images.githubusercontent.com/110457541/219360596-92dde741-f72c-4e2e-99d0-b4e5aeec4573.png)
 
-## Solvate the system
+## 3. Solvate the system
 We use this command to solvate the box.
 ```bash
 gmx solvate -cp protein_box.gro -cs spc216.gro -o protein_solv.gro -p topol.top
@@ -57,7 +57,7 @@ gmx solvate -cp protein_box.gro -cs spc216.gro -o protein_solv.gro -p topol.top
 
 ![image](https://user-images.githubusercontent.com/110457541/219360642-161d3b29-e926-45d8-8c9a-310770356ae3.png)
 
-## Neutralize
+## 4. Neutralize
 In the final step of the system preparation, we need to replace solvent molecules with ions. By adding ions we are able to neutralize the system. This is done by using two commands
 ```bash
 1. gmx grompp -f ions.mdp -c protein_solv.gro -p topol.top -o ions.tpr
@@ -90,7 +90,7 @@ They are all based on two modules:
 * mdrun  
 The general idea is similar to what we saw for the genion module. We use the grompp module to assemble a tpr input file. The difference is that we run the input file with the mdrun command. We will need an mdp parameter file for each run to define the simulation settings.
 
-## Energy minimization
+## 1. Energy minimization
 This procedure aims to minimize the potential energy of the system by adjusting the atomic coordinates. It will stabilize the overall structure and avoid steric clashes. This is done in two steps.
 ```bash
 1. gmx grompp -f minim.mdp -c system.gro -p topol.top -o em.tpr
@@ -115,7 +115,7 @@ The mdrun module generates four files:
 > em.trr: with the trajectory of the system  
 > em.edr: an energy file useful for the analysis of the simulation  
 
-## NVT equilibration
+## 2. NVT equilibration
 The energy minimization ensured that we have a reasonable starting structure, in terms of geometry and solvent orientation. Before proceeding with the actual simulation we need to perform an equilibration procedure. This is needed to equilibrate the ions and the solvent around the protein. We will divide it in two phases - NVT and NPT. In the first one, we will equilibrate the system at constant temperature. This is done in two steps:  
 ```bash
 1. gmx grompp -f nvt.mdp -c em.gro -r em.gro -p topol.top -o nvt.tpr
@@ -129,14 +129,14 @@ The energy minimization ensured that we have a reasonable starting structure, in
 2. gmx mdrun -v -deffnm nvt
 ```
 
-## NPT equilibration
+## 3. NPT equilibration
 The second equilibration will be carried out within the NPT ensemble. In this case, we are going to bring the system at constant pressure. This is done in two same as explained above with the output files of NVT equilibration.
 ```bash
 1. gmx grompp -f npt.mdp -c nvt.gro -r nvt.gro -p topol.top -o npt.tpr  
 2. gmx mdrun -v -deffnm npt  
 ```
 
-## Production run
+## 4. Production run
 Now that our system is finally equilibrated at the desired temperature and pressure we are ready for the real simulation. This is the so-called production run. During this phase, we are going to release the position restraints on the heavy atoms of the protein. We will observe how the system evolves over time, and depending on our goal we will collect relevant data. This is done in two same as explained above with the output files of NPT equilibration.
 ```bash
 1. gmx grompp -f md.mdp -c npt.gro -r npt.gro -p topol.top -o md.tpr
