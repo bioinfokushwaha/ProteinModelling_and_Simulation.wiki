@@ -84,6 +84,7 @@ The second phase of this tutorial consists of actually simulating the system we 
 2. NVT equilibration  
 3. NPT equilibration  
 4. Production run  
+
 They are all based on two modules:  
 * grompp  
 * mdrun  
