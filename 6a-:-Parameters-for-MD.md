@@ -89,3 +89,57 @@ They are all based on two modules:
 * mdrun  
 The general idea is similar to what we saw for the genion module. We use the grompp module to assemble a tpr input file. The difference is that we run the input file with the mdrun command. We will need an mdp parameter file for each run to define the simulation settings.
 
+## Energy minimization
+This procedure aims to minimize the potential energy of the system by adjusting the atomic coordinates. It will stabilize the overall structure and avoid steric clashes. This is done in two steps.
+```bash
+1. gmx grompp -f minim.mdp -c system.gro -p topol.top -o em.tpr
+```
+> -f: mdp parameter file  
+> -c: system coordinate file (system.gro)  
+> -p: topology file (topol.top)  
+> -o: output file (em.tpr)  
+```bash
+2. gmx mdrun -v -deffnm em
+```
+> -v: makes the command verbose. It is useful to make clearer what the program is actually doing while running.  
+> -deffnm: Set the default filename for all file options.  
+> -deffnm option is followed by the prefix of the tpr file we are using. This will generate files having the same prefix.  
+
+Depending on your computational resources this process may take from a few seconds to minutes.
+
+The mdrun module generates four files:
+
+> em.gro: containing the final structure  
+> em.log: information about the run  
+> em.trr: with the trajectory of the system  
+> em.edr: an energy file useful for the analysis of the simulation  
+
+## NVT equilibration
+The energy minimization ensured that we have a reasonable starting structure, in terms of geometry and solvent orientation. Before proceeding with the actual simulation we need to perform an equilibration procedure. This is needed to equilibrate the ions and the solvent around the protein. We will divide it in two phases - NVT and NPT. In the first one, we will equilibrate the system at constant temperature. This is done in two steps:  
+```bash
+1. gmx grompp -f nvt.mdp -c em.gro -r em.gro -p topol.top -o nvt.tpr
+```
+> -f: mdp parameter file  
+> -c: energy minimized system coordinate file (em.gro)  
+> -r: position restraints file (em.gro)  
+> -p: topology file (topol.top)  
+> -o: output file (nvt.tpr) 
+```bash
+2. gmx mdrun -v -deffnm nvt
+```
+
+## NPT equilibration
+The second equilibration will be carried out within the NPT ensemble. In this case, we are going to bring the system at constant pressure. This is done in two same as explained above with the output files of NVT equilibration.
+```bash
+1. gmx grompp -f npt.mdp -c nvt.gro -r nvt.gro -p topol.top -o npt.tpr  
+2. gmx mdrun -v -deffnm npt  
+```
+
+## Production run
+Now that our system is finally equilibrated at the desired temperature and pressure we are ready for the real simulation. This is the so-called production run. During this phase, we are going to release the position restraints on the heavy atoms of the protein. We will observe how the system evolves over time, and depending on our goal we will collect relevant data. This is done in two same as explained above with the output files of NPT equilibration.
+```bash
+1. gmx grompp -f md.mdp -c npt.gro -r npt.gro -p topol.top -o md.tpr
+2. gmx mdrun -v -deffnm md
+```
+When the simulation is over you will still find the relevant informations in the usual files (md.edr, md.log, md.xtc)  
+Congratulations! you have now successfully conducted your MD simulations. This ends the tutorial. Proceed to next chapter for analysis of the simulation data. 
