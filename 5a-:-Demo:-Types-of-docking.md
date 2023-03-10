@@ -2,9 +2,9 @@ Docking methods are classified in terms of the degrees of flexibility of the mol
 There are three classifications: 
 
 
-1. Flexible docking
-2. Semi-flexible docking
-3. Rigid docking 
+**1. Flexible docking**
+**2. Semi-flexible docking**
+**3. Rigid docking **
 
 ***
 **Flexible docking**
