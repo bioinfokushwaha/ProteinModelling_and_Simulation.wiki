@@ -18,6 +18,7 @@ Flexible docking assumes that a protein does not behave passively during the bin
 
 Rigid docking is where the ligand and target are both classified as rigid and just three translational and rotational degrees of freedom are considered in the sampling phase. This model is most commonly used for protein-to-protein docking.
 
+
 ***
 
 **Semi-flexible docking**
