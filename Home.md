@@ -7,9 +7,12 @@ There are three classifications:
 3. Rigid docking 
 
 ***
-Flexible docking
+**Flexible docking**
 
-flexible docking assumes that a protein does not behave passively during the binding phase and, therefore, it considers the target protein to be flexible as well as the ligand.
+Flexible docking assumes that a protein does not behave passively during the binding phase and, therefore, considers the target protein to be flexible as well as the ligand.
+
+
+***
 
 **Rigid docking**
 
@@ -19,5 +22,5 @@ Rigid docking is where the ligand and target are both classified as rigid and ju
 
 **Semi-flexible docking**
 
-In the semi-flexible method, one of the molecules (the ligand) is considered to be flexible, and the target is considered to be rigid. The conformational degrees of freedom of the flexible molecule are sampled, and six translational plus rotational degrees of freedom are also added. 
+In the semi-flexible method, one of the molecules (the ligand) is considered to be flexible, and the target is considered rigid. The conformational degrees of freedom of the flexible molecule are sampled, and six translational plus rotational degrees of freedom are also added. 
 
