@@ -2,11 +2,14 @@ Docking methods are classified in terms of the degrees of flexibility of the mol
 There are three classifications: 
 
 
-1. Rigid docking 
+1. Flexible docking
 2. Semi-flexible docking
-3. Flexible docking 
+3. Rigid docking 
 
 ***
+Flexible docking
+
+flexible docking assumes that a protein does not behave passively during the binding phase and, therefore, it considers the target protein to be flexible as well as the ligand.
 
 **Rigid docking**
 
