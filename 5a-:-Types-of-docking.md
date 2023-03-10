@@ -25,13 +25,6 @@ In the semi-flexible method, one of the molecules (the ligand) is considered to 
 
 ***
 
-**Flexible Docking**
-
-
-Flexible docking is when some residues in the interacting bodies (receptor and ligand) are kept flexible leaving the rest of the part rigid.
-
-
-
 
 
 
