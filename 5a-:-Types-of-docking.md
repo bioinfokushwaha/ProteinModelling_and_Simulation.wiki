@@ -21,3 +21,19 @@ Rigid docking is where the ligand and target are both classified as rigid and ju
 **Semi-flexible docking**
 
 In the semi-flexible method, one of the molecules (the ligand) is considered to be flexible, and the target is considered rigid. The conformational degrees of freedom of the flexible molecule are sampled, and six translational plus rotational degrees of freedom are also added. 
+
+
+***
+
+**Flexible Docking**
+
+
+Flexible docking is when some residues in the interacting bodies (receptor and ligand) are kept flexible leaving the rest of the part rigid.
+
+
+
+
+
+
+
+
